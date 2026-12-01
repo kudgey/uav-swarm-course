@@ -171,11 +171,11 @@ function up() { drag = -1 }
         <span>найменша комірка</span>
       </div>
       <div class="lab__stat" :class="stats.spread < 2 ? 'is-green' : 'is-warm'">
-        <b>{{ stats.spread.toFixed(1) }}×</b>
+        <b>{{ stats.spread.toFixed(1).replace('.', ',') }}×</b>
         <span>розкид навантаження</span>
       </div>
       <div class="lab__stat">
-        <b>{{ stats.worstDist.toFixed(1) }} м</b>
+        <b>{{ stats.worstDist.toFixed(1).replace('.', ',') }} м</b>
         <span>найгірша відстань до апарата</span>
       </div>
     </div>

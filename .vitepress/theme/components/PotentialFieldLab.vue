@@ -156,15 +156,15 @@ const arrows = computed(() => {
 
     <div class="lab__controls">
       <label class="lab__ctl">
-        <span>Притягання <b>{{ katt.toFixed(1) }}</b></span>
+        <span>Притягання <b>{{ katt.toFixed(1).replace('.', ',') }}</b></span>
         <input v-model.number="katt" type="range" min="0.2" max="3" step="0.1" />
       </label>
       <label class="lab__ctl">
-        <span>Відштовхування <b>{{ krep.toFixed(1) }}</b></span>
+        <span>Відштовхування <b>{{ krep.toFixed(1).replace('.', ',') }}</b></span>
         <input v-model.number="krep" type="range" min="0" max="14" step="0.5" />
       </label>
       <label class="lab__ctl">
-        <span>Радіус впливу <b>{{ rho0.toFixed(1) }} м</b></span>
+        <span>Радіус впливу <b>{{ rho0.toFixed(1).replace('.', ',') }} м</b></span>
         <input v-model.number="rho0" type="range" min="0.6" max="3.2" step="0.1" />
       </label>
     </div>
@@ -191,15 +191,15 @@ const arrows = computed(() => {
 
     <div class="lab__stats">
       <div class="lab__stat">
-        <b>{{ pos.x.toFixed(2) }}; {{ pos.y.toFixed(2) }}</b>
+        <b>{{ pos.x.toFixed(2).replace('.', ',') }}; {{ pos.y.toFixed(2).replace('.', ',') }}</b>
         <span>положення апарата, м</span>
       </div>
       <div class="lab__stat" :class="{ 'is-green': dist < 0.15 }">
-        <b>{{ dist.toFixed(2) }} м</b>
+        <b>{{ dist.toFixed(2).replace('.', ',') }} м</b>
         <span>відстань до цілі</span>
       </div>
       <div class="lab__stat">
-        <b>{{ fnow.toFixed(2) }}</b>
+        <b>{{ fnow.toFixed(2).replace('.', ',') }}</b>
         <span>модуль сумарної сили</span>
       </div>
       <div class="lab__stat" :class="{ 'is-warm': stuck }">
