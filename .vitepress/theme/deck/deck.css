@@ -113,7 +113,7 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk .k-widget .dk-body { justify-content: center; padding-top: 6px; } .dk .k-widget .dk-zoom { zoom: var(--z, 1.35); width: calc(1192px / var(--z, 1.35)); } .dk .k-widget .lab { margin: 0; }
 
 /* обмін місцями (модуль 09): рій праворуч на всю висоту, керування ліворуч */
-.dk .k-widget .lab:has(.sw__scene) { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 10px 34px; align-content: center; padding: 16px 20px; }
+.dk .k-widget .lab:has(.sw__scene) { display: grid; grid-template-columns: minmax(0, 1fr) 385px; gap: 9px 28px; align-content: center; padding: 16px 20px; }
 .dk .k-widget .lab .sw__scene { grid-column: 2; grid-row: 1 / span 6; max-width: none; margin: 0; align-self: center; } .dk .k-widget .lab:has(.sw__scene) > :not(.sw__scene) { grid-column: 1; margin: 0; }
 
 /* керування */
