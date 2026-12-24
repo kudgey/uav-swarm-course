@@ -141,6 +141,8 @@
 .nd .VPDocAsideOutline .outline-title { font-size: 14px; font-weight: 640; }
 .nd .VPDocAsideOutline .outline-link { font-size: 13.5px; line-height: 1.35; padding: 5px 0; white-space: normal; }
 .nd .VPDocAsideOutline .outline-marker { background-color: var(--tc); }
+/* низ довгого змісту можна прокрутити вище кнопки «Режим презентації» */
+.nd .VPDocAside { padding-bottom: 72px; }
 .nd .aside-curtain { display: none; }
 
 /* шапка лекції: значок модуля над заголовком */
@@ -198,8 +200,8 @@
 /* віджети */
 .nd .lab { padding: 22px 24px; border-radius: 26px; margin: 28px 0; }
 .nd .lab__btn, .nd .lab__pill { border-radius: 99px; min-height: 34px; padding: 4px 14px; }
-.nd .lab__btn { border-color: transparent; background: var(--uk-fill); }
-.nd .lab__btn:hover { border-color: var(--uk-accent); }
+.nd .lab__btn, .nd .lab__pill:not(.is-on) { border: 1px solid transparent; background: var(--uk-fill); }
+.nd .lab__btn:hover, .nd .lab__pill:not(.is-on):hover { border-color: var(--uk-accent); }
 .nd .lab__stat { border: 0; border-radius: 14px; background: var(--uk-fill); }
 .nd .lab__note { border-top: 0; padding-top: 0; }
 .nd .lab__ctl select, .nd .lab__ctl input[type='text'], .nd .lab__ctl input[type='number'] { border-radius: 10px; background: var(--uk-fill); border-color: transparent; }
@@ -296,4 +298,16 @@ html.uk-pres .nd .aura { height: 520px; }
   .nd .aura, .nd .VPNav, .nd .VPLocalNav, .nd .VPSidebar, .nd .uk-pres-toggle, .nd .VPDocFooter { display: none !important; }
   .nd .VPContent.has-sidebar { padding: 0; }
   .nd .lab, .nd .uk-figure__frame, .nd .vp-doc table, .nd .cf, .nd .ro, .nd .vp-doc mjx-container[display='true'], .nd .vp-doc .custom-block, .nd .flow__node { box-shadow: none !important; }
+}
+
+/* вікно пошуку: живе поза .nd, тому без префікса */
+@media (min-width: 768px) { div.VPLocalSearchBox div.shell { border-radius: 22px; padding: 14px; } }
+div.VPLocalSearchBox .shell .search-bar, div.VPLocalSearchBox .shell .result { border-radius: 14px; }
+
+/* таблиця без заголовків стовпців: порожній рядок шапки не показуємо */
+.nd .vp-doc thead:not(:has(th:not(:empty))) { display: none; }
+
+/* довга формула на широкому екрані зменшується під картку; на телефоні прокручується */
+@media (min-width: 721px) {
+  .nd .vp-doc mjx-container[jax='SVG'][display='true'] > svg { max-width: 100%; height: auto; }
 }
