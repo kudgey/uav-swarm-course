@@ -211,7 +211,7 @@ function reset() {
         <input v-model.number="ali" type="range" min="0" max="3" step="0.1" />
       </label>
       <label class="lab__ctl">
-        <span>Згуртованість <b>{{ coh.toFixed(1) }}</b></span>
+        <span>Злиття <b>{{ coh.toFixed(1) }}</b></span>
         <input v-model.number="coh" type="range" min="0" max="3" step="0.1" />
       </label>
       <label class="lab__ctl">

@@ -75,7 +75,7 @@ function step() {
   const lag = Math.max(1, Math.round(tau.value / DT))
   const cur = buf[buf.length - 1]
   const old = buf[Math.max(0, buf.length - 1 - lag)]
-  // кожен агент реагує на ЗАПІЗНІЛІ стани сусідів, а не на поточні
+  // кожен агент рахує поправку за ЗАПІЗНІЛИМИ станами (власним і сусідів), а не за поточними
   const nx = cur.map((x, i) => {
     let s = 0
     for (let j = 0; j < N; j++) s += L[i][j] * old[j]
@@ -123,10 +123,10 @@ const diverged = computed(() => spread.value > 12)
   <div class="lab">
     <div class="lab__head">
       <div>
-        <div class="lab__title">Затримка в каналі: щільніший граф ламається першим</div>
+        <div class="lab__title">Затримка в каналі: коли рій розгойдується</div>
         <div class="lab__sub">
-          Той самий протокол консенсусу, але сусіди повідомляють свій стан
-          із запізненням τ. Оберіть топологію й ведіть повзунок.
+          Той самий протокол консенсусу, але весь сигнал узгодження
+          запізнюється на τ. Оберіть топологію й ведіть повзунок.
         </div>
       </div>
       <button class="lab__btn" @click="reset">Спочатку</button>

@@ -3,6 +3,7 @@
 // нічого не виходить за край сцени, не перекриває заголовок і підпис, текст ≥ 14 px сцени,
 // зображення завантажилися, у консолі немає помилок. Далі: ← назад, огляд, #sN після перезавантаження, Escape.
 // VIEW=390x844 — той самий прохід на екрані телефона: розкладка сцени має лишитися такою самою.
+import { CHROME as chrome } from './browser.mjs'
 import { createRequire } from 'node:module'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -15,7 +16,6 @@ const puppeteer = createRequire(process.env.PUPPETEER_FROM || path.resolve(ROOT,
 const [num, dir] = process.argv.slice(2).filter(a => !a.startsWith('--'))
 const dark = process.argv.includes('--dark')
 const base = process.env.CHECK_URL || 'http://localhost:4173'
-const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--hide-scrollbars'] })
 const p = await b.newPage()
 const bad = [], errs = []

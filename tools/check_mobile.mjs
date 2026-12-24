@@ -24,6 +24,7 @@
  * Залежностей немає: системний Chrome у headless-режимі + DevTools Protocol
  * через вбудований у Node 22 WebSocket. Шлях до Chrome можна задати змінною CHROME.
  */
+import { CHROME } from './browser.mjs';
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -34,7 +35,6 @@ const SITE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = (process.argv[2] || 'http://localhost:4173').replace(/\/$/, '');
 const WIDTH = 375, HEIGHT = 812, TOL = 2;
 const PAGES = ['/', ...Array.from({ length: 13 }, (_, i) => `/lectures/${String(i + 1).padStart(2, '0')}`)];
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const MEASURE = `(() => {
   const W = ${WIDTH}, TOL = ${TOL};
