@@ -109,7 +109,7 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk .dk-formula { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 14px; align-items: stretch; padding: 14px; }
 .dk .dk-formula .f { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 18px; padding: 18px 12px; } .dk .dk-body .dk-formula .f mjx-container[display="true"] { font-size: 1.36em; }
 .dk .dk-formula .w { padding: 8px 26px; border-radius: 18px; background: var(--f-fill); align-content: center; display: grid; } .dk .dk-formula .w > div { display: grid; grid-template-columns: minmax(84px, auto) minmax(0, 1fr); gap: 18px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--f-line); font-size: 24px; line-height: 1.34; } .dk .dk-formula .w > div:last-child { border: 0; } .dk .dk-formula .s, .dk .dk-formula .m { display: block; }
-.dk .dk-formula.wide { grid-template-columns: minmax(0, 1fr); } .dk .dk-formula.wide .w { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; }
+.dk .dk-formula.wide { grid-template-columns: minmax(0, 1fr); } .dk .dk-formula.wide .w { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; } .dk .dk-formula.wide .w > div:nth-child(odd):nth-last-child(2) { border-bottom: 0; }
 
 /* схема: одне полотно, вузли з м'якою заливкою кольору ролі, стрілки між ними */
 .dk .dk-flow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 40px; padding: 26px; border-radius: 32px; } .dk .dk-flow > div { position: relative; padding: 26px 20px 28px; border-radius: 18px; background: color-mix(in srgb, var(--n) 13%, var(--f-surface)); font-size: 23px; line-height: 1.34; }
