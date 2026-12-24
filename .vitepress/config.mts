@@ -1,8 +1,31 @@
 import { defineConfig } from 'vitepress'
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { icon, lookKey } from './look'
 
 // base потрібен і поза themeConfig — теги <head> не проходять через withBase.
 const base = process.env.BASE ?? '/'
+
+// Лекції, для яких є повноекранна презентація (slides/NN.md): на їхніх сторінках стоїть кнопка «Презентація».
+const root = fileURLToPath(new URL('..', import.meta.url))
+const slides = Array.from({ length: 13 }, (_, i) => String(i + 1).padStart(2, '0')).filter(n => existsSync(`${root}slides/${n}.md`))
+
+// Сцена презентації — завжди 1280 × 720 і лише масштабується. Мобільні правила віджетів дивляться на ширину
+// телефона й перебудовували б її, тож усередині презентації (html.dk-on) вони не діють.
+// :where() не додає ваги селектору, тому на звичайних сторінках нічого не змінюється.
+const deckKeepsLayout = {
+  postcssPlugin: 'deck-keeps-layout',
+  Once(css: any) {
+    const file = css.source?.input.file || ''
+    if (!file.includes('/theme/') || file.includes('node_modules') || file.includes('/deck/')) return
+    css.walkAtRules('media', (at: any) => {
+      if (!/max-width:\s*[1-7]?\d\dpx/.test(at.params)) return
+      at.walkRules((r: any) => {
+        r.selectors = r.selectors.map((s: string) => /^(html|:root|\.dark)\b/.test(s) ? s : `:where(html:not(.dk-on)) ${s}`)
+      })
+    })
+  }
+}
 
 export default defineConfig({
   title: 'Рої БПЛА та машинне навчання',
@@ -21,7 +44,7 @@ export default defineConfig({
   srcExclude: ['README.md'],
   // Клас сторінки: nd — новий вигляд, t-NN — кольори модуля (theme/look.css, tools/gen_look.py).
   transformPageData(page) {
-    page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
+    if (page.frontmatter.layout !== 'deck') page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
   },
   markdown: {
     math: true,
@@ -35,6 +58,7 @@ export default defineConfig({
     ['meta', { property: 'og:title', content: 'Машинне навчання у ройових системах БПЛА' }]
   ],
   themeConfig: {
+    slides,
     outline: { level: [2, 3], label: 'На цій сторінці' },
     nav: [
       { text: 'Лекції', link: '/lectures/01' },
@@ -115,5 +139,5 @@ export default defineConfig({
       copyright: 'КПІ ім. Ігоря Сікорського · спеціальність F3 · 2026/2027'
     }
   },
-  vite: { server: { fs: { allow: ['..'] } } }
+  vite: { server: { fs: { allow: ['..'] } }, css: { postcss: { plugins: [deckKeepsLayout] } } }
 })

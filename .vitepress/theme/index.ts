@@ -30,6 +30,9 @@ import CodeFold from './components/CodeFold.vue'
 import PPOClipLab from './components/PPOClipLab.vue'
 import MarsSweepLab from './components/MarsSweepLab.vue'
 import PresToggle from './components/PresToggle.vue'
+import PresButton from './components/PresButton.vue'
+import Deck from './deck/Deck.vue'
+import Slide from './deck/Slide.vue'
 
 export default {
   extends: DefaultTheme,
@@ -38,10 +41,11 @@ export default {
   // Новий вигляд: кольорова пляма вгорі (aura) і значок модуля над заголовком лекції.
   Layout: defineComponent({
     setup() {
-      const { page } = useData()
-      return () => h(DefaultTheme.Layout, null, {
+      const { frontmatter, page } = useData()
+      // Повноекранна презентація — окрема сторінка /slides/NN зі своїм макетом (layout: deck).
+      return () => frontmatter.value.layout === 'deck' ? h(Deck) : h(DefaultTheme.Layout, null, {
         'layout-top': () => h('div', { class: 'aura', 'aria-hidden': 'true' }),
-        'doc-before': () => h('div', { class: 'nd-head', innerHTML: icon(lookKey(page.value.relativePath), 'xl') }),
+        'doc-before': () => h('div', { class: 'nd-head' }, [h('span', { class: 'nd-ic', innerHTML: icon(lookKey(page.value.relativePath), 'xl') }), h(PresButton)]),
         'layout-bottom': () => h(PresToggle)
       })
     }
@@ -75,5 +79,6 @@ export default {
     app.component('CargoLab', defineAsyncComponent(() => import('./components/CargoLab.vue')))
     app.component('SwarmLab', defineAsyncComponent(() => import('./components/SwarmLab.vue')))
     app.component('PresToggle', PresToggle)
+    app.component('Slide', Slide)
   }
 } satisfies Theme
