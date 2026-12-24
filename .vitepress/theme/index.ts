@@ -1,7 +1,6 @@
 import { h, defineAsyncComponent, defineComponent } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import { useData, type Theme } from 'vitepress'
-import { icon, lookKey } from '../look'
 
 import '@fontsource/ibm-plex-sans/400.css'
 import '@fontsource/ibm-plex-sans/500.css'
@@ -38,14 +37,14 @@ export default {
   extends: DefaultTheme,
   // Кнопка режиму презентації монтується глобально, а не вручну на сторінці:
   // так вона доступна й на головній, і на кожній лекції.
-  // Новий вигляд: кольорова пляма вгорі (aura) і значок модуля над заголовком лекції.
+  // Новий вигляд: кольорова пляма вгорі (aura), над заголовком лекції — кнопка «Презентація».
   Layout: defineComponent({
     setup() {
-      const { frontmatter, page } = useData()
+      const { frontmatter } = useData()
       // Повноекранна презентація — окрема сторінка /slides/NN зі своїм макетом (layout: deck).
       return () => frontmatter.value.layout === 'deck' ? h(Deck) : h(DefaultTheme.Layout, null, {
         'layout-top': () => h('div', { class: 'aura', 'aria-hidden': 'true' }),
-        'doc-before': () => h('div', { class: 'nd-head' }, [h('span', { class: 'nd-ic', innerHTML: icon(lookKey(page.value.relativePath), 'xl') }), h(PresButton)]),
+        'doc-before': () => h(PresButton),
         'layout-bottom': () => h(PresToggle)
       })
     }

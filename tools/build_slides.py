@@ -48,8 +48,6 @@ FIGS = SITE / "public/figs"
 STAGE_W, BODY_H, SIDE_W, PAD = 1168, 576, 370, 28      # px сцени 1280 × 720; PAD — поля білої картки рисунка
 ROLES = {"enc", "train", "out", "unc", "cyan", "pink", "frozen"}
 BAN = r"слайд|картк|на цьому екрані|зараз ми|давайте|подивімося|як бачите|розглянемо|важливо зазначити"
-ICONS = {"bad": '<path d="M12 4L2.8 19.5h18.4z"/><path d="M12 10v4.4"/><circle class="f" cx="12" cy="17" r="1.1"/>',
-         "good": '<path d="M9 17.2c0-2-3-3.4-3-7.2a6 6 0 0112 0c0 3.8-3 5.2-3 7.2z"/><path d="M9.8 20.6h4.4"/>'}
 NUM = re.compile(r"(?<![\w.,])\d[\d  ]*(?:,\d+)?")
 
 
@@ -166,7 +164,7 @@ class Deck:
         out = self.chain_row(int(opt["chain"]), where) if "chain" in opt else []
         out += ['<div class="dk-pair">']
         for key, role, lbl in (("bad", "pink", "Проблема"), ("good", "unc", "Ідея")):
-            out += [f'<div class="role-{role}">', f'<div class="lbl"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[key]}</svg></span>{lbl}</div>', "", *pair[key], "", "</div>"]
+            out += [f'<div class="role-{role}">', f'<div class="lbl">{lbl}</div>', "", *pair[key], "", "</div>"]
         return [*out, "</div>", "", *self.body(rest, where)], ""
 
     def pic(self, arg, title, lines, opt, where):
@@ -323,7 +321,10 @@ class Deck:
             screens.append(title + "\n" + raw)
             if kind != "code":                                        # тире не починає рядок
                 inner = [re.sub(r"(?<=\d) (?=(?:м|с|г|кг|Н|Гц|кГц|МГц|см|мм|км|мс|хв|год|тис|млн|%)(?![\w']))", "\u00a0", s.replace(" — ", "\u00a0— ")) for s in inner]
+                inner = [s if s.startswith(("$$", "|")) else re.sub(r"(?<!\$)(\$[^$]+\$[.,;:)»]+)", r'<span class="nb">\1</span>', s) for s in inner]   # розділовий знак — разом із формулою
             page += ["", f'<Slide :n="{n}" :total="TOTAL" kind="{kind}" t="{html.escape(t)}" part="{html.escape(meta[-1]["part"])}"{attrs}>', "", *inner, "", "</Slide>"]
+        if len(meta) < 10:
+            self.err.append(f"екранів {len(meta)}: презентацію не дописано")
         run = 0
         for i, m in enumerate(meta, 1):
             run = run + 1 if m["kind"] in ("pic", "widget", "title") else 0

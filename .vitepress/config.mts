@@ -1,14 +1,15 @@
 import { defineConfig } from 'vitepress'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { icon, lookKey } from './look'
+import { lookKey } from './look'
 
 // base потрібен і поза themeConfig — теги <head> не проходять через withBase.
 const base = process.env.BASE ?? '/'
 
 // Лекції, для яких є повноекранна презентація (slides/NN.md): на їхніх сторінках стоїть кнопка «Презентація».
 const root = fileURLToPath(new URL('..', import.meta.url))
-const slides = Array.from({ length: 13 }, (_, i) => String(i + 1).padStart(2, '0')).filter(n => existsSync(`${root}slides/${n}.md`))
+const slides = Array.from({ length: 13 }, (_, i) => String(i + 1).padStart(2, '0'))
+  .filter(n => existsSync(`${root}slides/${n}.md`) && !/^slides: \[\]$/m.test(readFileSync(`${root}slides/${n}.md`, 'utf8')))   // порожня заготовка — ще не презентація
 
 // Сцена презентації — завжди 1280 × 720 і лише масштабується. Мобільні правила віджетів дивляться на ширину
 // телефона й перебудовували б її, тож усередині презентації (html.dk-on) вони не діють.
@@ -26,6 +27,8 @@ const deckKeepsLayout = {
     })
   }
 }
+
+const CYR = /(?:<text data-variant="[\w-]+" transform="[^"]*scale\(1,-1\)" font-size="[\d.]+px" font-family="serif">[^<]*<\/text>){2,}/g
 
 export default defineConfig({
   title: 'Рої БПЛА та машинне навчання',
@@ -50,7 +53,17 @@ export default defineConfig({
     math: true,
     lineNumbers: true,
     theme: { light: 'github-light', dark: 'github-dark' },
-    image: { lazyLoading: true }
+    image: { lazyLoading: true },
+    // MathJax ставить кожну кириличну літеру окремо з кроком 600, і «верт» розповзається; зшиваємо слово в один напис.
+    config(md) {
+      for (const k of ['math_inline', 'math_block']) {
+        const old = md.renderer.rules[k]
+        if (old) md.renderer.rules[k] = (...a) => old(...a).replace(CYR, run => {
+          const word = [...run.matchAll(/>([^<]*)<\/text>/g)].map(m => m[1]).join('')
+          return run.slice(0, run.indexOf('>') + 1) + word + '</text>'
+        })
+      }
+    }
   },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
@@ -68,45 +81,45 @@ export default defineConfig({
       {
         text: 'Курс',
         items: [
-          { text: `${icon('home')}<span class="tx">Огляд і структура</span>`, link: '/' },
-          { text: `${icon('labs')}<span class="tx">Лабораторні роботи</span>`, link: '/labs' }
+          { text: 'Огляд і структура', link: '/' },
+          { text: 'Лабораторні роботи', link: '/labs' }
         ]
       },
       {
         text: 'Блок A · Рій як система',
         collapsed: false,
         items: [
-          { text: `${icon('01')}<span class="tx">01 · Вступ до роїв БПЛА</span>`, link: '/lectures/01' },
-          { text: `${icon('02')}<span class="tx">02 · Математичні основи роїв БПЛА</span>`, link: '/lectures/02' },
-          { text: `${icon('03')}<span class="tx">03 · Керування роєм: строї та топології</span>`, link: '/lectures/03' }
+          { text: '01 · Вступ до роїв БПЛА', link: '/lectures/01' },
+          { text: '02 · Математичні основи роїв БПЛА', link: '/lectures/02' },
+          { text: '03 · Керування роєм: строї та топології', link: '/lectures/03' }
         ]
       },
       {
         text: 'Блок B · Навчання з підкріпленням',
         collapsed: false,
         items: [
-          { text: `${icon('04')}<span class="tx">04 · Навчання з підкріпленням: основи</span>`, link: '/lectures/04' },
-          { text: `${icon('05')}<span class="tx">05 · Глибоке навчання з підкріпленням: від DQN до PPO</span>`, link: '/lectures/05' },
-          { text: `${icon('06')}<span class="tx">06 · Багатоагентне навчання: моделі та виклики</span>`, link: '/lectures/06' },
-          { text: `${icon('07')}<span class="tx">07 · Глибоке навчання з підкріпленням для БПЛА</span>`, link: '/lectures/07' }
+          { text: '04 · Навчання з підкріпленням: основи', link: '/lectures/04' },
+          { text: '05 · Глибоке навчання з підкріпленням: від DQN до PPO', link: '/lectures/05' },
+          { text: '06 · Багатоагентне навчання: моделі та виклики', link: '/lectures/06' },
+          { text: '07 · Глибоке навчання з підкріпленням для БПЛА', link: '/lectures/07' }
         ]
       },
       {
         text: 'Блок C · Рій, що навчається',
         collapsed: false,
         items: [
-          { text: `${icon('08')}<span class="tx">08 · Багатоагентний градієнт політики</span>`, link: '/lectures/08' },
-          { text: `${icon('09')}<span class="tx">09 · Багатоагентне навчання для роїв БПЛА</span>`, link: '/lectures/09' },
-          { text: `${icon('10')}<span class="tx">10 · Практика багатоагентного навчання</span>`, link: '/lectures/10' },
-          { text: `${icon('11')}<span class="tx">11 · Конкретні задачі роїв</span>`, link: '/lectures/11' }
+          { text: '08 · Багатоагентний градієнт політики', link: '/lectures/08' },
+          { text: '09 · Багатоагентне навчання для роїв БПЛА', link: '/lectures/09' },
+          { text: '10 · Практика багатоагентного навчання', link: '/lectures/10' },
+          { text: '11 · Конкретні задачі роїв', link: '/lectures/11' }
         ]
       },
       {
         text: 'Блок D · Надійність і реалізація',
         collapsed: false,
         items: [
-          { text: `${icon('12')}<span class="tx">12 · Безпека та робастність роїв БПЛА</span>`, link: '/lectures/12' },
-          { text: `${icon('13')}<span class="tx">13 · Реалізація та інструменти</span>`, link: '/lectures/13' }
+          { text: '12 · Безпека та робастність роїв БПЛА', link: '/lectures/12' },
+          { text: '13 · Реалізація та інструменти', link: '/lectures/13' }
         ]
       }
     ],

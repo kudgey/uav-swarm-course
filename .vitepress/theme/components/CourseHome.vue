@@ -1,7 +1,6 @@
 <script setup lang="ts">
 /** Головна: карта курсу за блоками. */
 import { withBase } from 'vitepress'
-import { icon } from '../../look'
 
 const BLOCKS = [
   {
@@ -100,8 +99,7 @@ const SOURCES = [
     <p class="uk-sec__lead">{{ b.lead }}</p>
     <div class="uk-tiles">
       <a v-for="l in b.items" :key="l.id" class="uk-tile" :href="withBase(`/lectures/${l.id}`)">
-        <span v-html="icon(l.id, 'lg')" />
-        <span class="uk-tile__n">Модуль {{ l.id }}</span>
+        <span class="uk-tile__n" :class="`t-${l.id}`">Модуль {{ l.id }}</span>
         <span class="uk-tile__t">{{ l.t }}</span>
       </a>
     </div>
@@ -151,7 +149,7 @@ const SOURCES = [
   color: var(--vp-c-text-2);
 }
 
-/* блоки курсу: заголовок, одне речення і плитки модулів зі значками */
+/* блоки курсу: заголовок, одне речення і плитки модулів */
 .uk-sec { margin-top: 56px; }
 .vp-doc .uk-sec__h {
   margin: 0 0 6px; padding: 0; border: 0;
@@ -160,14 +158,13 @@ const SOURCES = [
 .uk-sec__lead { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: var(--vp-c-text-2); max-width: 760px; }
 .uk-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 16px; }
 .vp-doc a.uk-tile {
-  display: flex; flex-direction: column; gap: 6px; min-height: 196px; padding: 22px 22px 20px;
+  display: flex; flex-direction: column; gap: 8px; min-height: 124px; padding: 22px 22px 20px;
   border-radius: 26px; background: var(--uk-card); box-shadow: var(--nd-shadow);
   color: var(--vp-c-text-1); text-decoration: none;
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .vp-doc a.uk-tile:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0, 0, 0, .04), 0 18px 44px rgba(20, 20, 60, .13); }
-.uk-tile :deep(.ic) { margin-bottom: auto; }
-.uk-tile__n { margin-top: 22px; font-size: 13.5px; font-weight: 600; color: var(--vp-c-text-3); }
+.uk-tile__n { font-size: 14.5px; font-weight: 660; color: var(--tct); }
 .uk-tile__t { font-size: 19px; line-height: 1.25; font-weight: 680; letter-spacing: -0.01em; text-wrap: balance; }
 
 .uk-facts {
@@ -219,10 +216,8 @@ const SOURCES = [
 
 @media (max-width: 640px) {
   .uk-tiles { grid-template-columns: 1fr; gap: 12px; }
-  .vp-doc a.uk-tile { min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; padding: 16px 18px; }
-  .uk-tile :deep(.ic) { margin: 0; width: 48px; height: 48px; border-radius: 14px; }
-  .uk-tile__n { margin: 0; flex: 1 1 auto; }
-  .uk-tile__t { flex-basis: 100%; font-size: 17.5px; }
+  .vp-doc a.uk-tile { min-height: 0; gap: 4px; padding: 16px 18px; }
+  .uk-tile__t { font-size: 17.5px; }
   .vp-doc .uk-sec__h, .vp-doc .uk-sources h2 { font-size: 24px; }
   .uk-sources ul { grid-template-columns: 1fr; }
 }

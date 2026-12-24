@@ -21,7 +21,6 @@ function open(e: MouseEvent) {
 
 <template>
   <a v-if="has" :href="url" class="uk-pres-btn" title="Презентація лекції на весь екран" @click="open">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v4M8 20h8M10 7.5v5l4-2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" /></svg>
     <span class="t">Презентація</span>
   </a>
 </template>
