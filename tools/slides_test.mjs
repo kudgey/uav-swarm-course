@@ -19,9 +19,9 @@ const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/M
 const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--hide-scrollbars'] })
 const p = await b.newPage()
 const bad = [], errs = []
-p.on('console', m => m.type() === 'error' && errs.push(m.text().slice(0, 200)))
+p.on('console', m => m.type() === 'error' && !m.location().url?.endsWith('favicon.ico') && errs.push(m.text().slice(0, 200)))
 p.on('pageerror', e => errs.push(String(e).slice(0, 200)))
-p.on('response', r => r.status() >= 400 && errs.push(`${r.status()} ${r.url()}`))
+p.on('response', r => r.status() >= 400 && !r.url().endsWith('favicon.ico') && errs.push(`${r.status()} ${r.url()}`))
 const [VW, VH] = (process.env.VIEW || '1280x720').split('x').map(Number), phone = VW < 1000
 const size = { width: VW, height: VH, isMobile: phone, hasTouch: phone }
 await p.setViewport(size)
@@ -46,7 +46,7 @@ const look = () => p.evaluate(() => {
     const q = range.getBoundingClientRect(); if (!q.width) continue
     const name = t.data.trim().slice(0, 32)
     if (q.right > slide.right - 12 * sc || q.left < slide.left + 12 * sc || q.bottom > slide.bottom - 8 * sc || q.top < slide.top + 4 * sc) say(`за краєм: «${name}»`)
-    if (head && !el.closest('header') && q.top < head.bottom - 3 * sc) say(`на заголовку: «${name}»`)
+    if (head && !el.closest('header') && q.top < head.bottom + 4 * sc) say(`на заголовку: «${name}»`)
     if (cap && !el.closest('.dk-cap') && q.bottom > cap.top + 3 * sc && q.top < cap.bottom - 3 * sc && q.right > cap.left + 3 * sc && q.left < cap.right - 3 * sc) say(`на підписі: «${name}»`)
     const svg = el.closest('svg:not(mjx-container svg)'), k = svg && svg.viewBox.baseVal.width ? svg.getBoundingClientRect().width / svg.viewBox.baseVal.width / sc : (el.closest('.dk-zoom') ? parseFloat(getComputedStyle(el.closest('.dk-zoom')).zoom) || 1 : 1)
     const px = parseFloat(getComputedStyle(el).fontSize) * k
@@ -60,7 +60,7 @@ const look = () => p.evaluate(() => {
   for (const e of s.querySelectorAll('img, canvas, .dk-widget svg, .dk-tile, .dk-pair > div, .dk-chain, table, pre, input, button, .dk-formula, .dk-formula .f, .dk-terms, .dk-map, .dk-flow, .dk-plan')) {   // картинка чи плитка не налазить на заголовок і не виходить за край
     const q = e.getBoundingClientRect(); if (!q.width || !vis(e) || e.closest('header')) continue
     const name = e.tagName.toLowerCase() + ' ' + (e.getAttribute('src') || e.textContent.trim()).split('/').pop().slice(0, 28)
-    if (head && q.top < head.bottom - 3 * sc) say(`на заголовку: ${name}`)
+    if (head && q.top < head.bottom + 4 * sc) say(`на заголовку: ${name}`)
     if (q.bottom > slide.bottom + 1 || q.right > slide.right + 1 || q.left < slide.left - 1) say(`за краєм: ${name}`)
   }
   for (const box of s.querySelectorAll('.dk-formula, .dk-terms, .dk-map, .dk-flow, .dk-plan, td')) {        // вузький блок не рве слово посередині

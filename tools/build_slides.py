@@ -45,9 +45,11 @@ from build_site import block_hash, code_blocks  # noqa: E402
 SITE = pathlib.Path(__file__).resolve().parents[1]
 COURSE = SITE.parent / "gamma_course"
 FIGS = SITE / "public/figs"
-STAGE_W, BODY_H, SIDE_W, PAD = 1192, 572, 380, 28      # px сцени 1280 × 720; PAD — поля білої картки рисунка
+STAGE_W, BODY_H, SIDE_W, PAD = 1168, 576, 370, 28      # px сцени 1280 × 720; PAD — поля білої картки рисунка
 ROLES = {"enc", "train", "out", "unc", "cyan", "pink", "frozen"}
 BAN = r"слайд|картк|на цьому екрані|зараз ми|давайте|подивімося|як бачите|розглянемо|важливо зазначити"
+ICONS = {"bad": '<path d="M12 4L2.8 19.5h18.4z"/><path d="M12 10v4.4"/><circle class="f" cx="12" cy="17" r="1.1"/>',
+         "good": '<path d="M9 17.2c0-2-3-3.4-3-7.2a6 6 0 0112 0c0 3.8-3 5.2-3 7.2z"/><path d="M9.8 20.6h4.4"/>'}
 NUM = re.compile(r"(?<![\w.,])\d[\d  ]*(?:,\d+)?")
 
 
@@ -85,7 +87,7 @@ def cell(cls, t, tag="div"):
 
 class Deck:
     def __init__(self, num):
-        self.num, self.err, self.warn, self.chain, self.cap = num, [], [], [], ""
+        self.num, self.err, self.warn, self.chain, self.cap, self.compact = num, [], [], [], "", False
         self.lecture = (COURSE / f"decks_new/mod{num}.md").read_text(encoding="utf-8")
 
     # --- складники екрана
@@ -104,7 +106,11 @@ class Deck:
         while i < len(lines):
             s = lines[i]
             if s.startswith("!tile "):
-                out += ["", '<div class="dk-tiles">', ""]
+                row = [x for x in lines if x.startswith("!tile ")]
+                bigs = [re.search(r"big=([^|]*)", x).group(1).strip() for x in row if "big=" in x]
+                nums = len(bigs) == len(row)          # самі числа: крупно, без плиток
+                size = min([64 if self.compact else 128, *(((STAGE_W - 44 * (len(row) - 1)) / len(row)) / (0.62 * len(b)) for b in bigs)]) if nums else 0
+                out += ["", f'<div class="dk-tiles nums" style="--bs:{size:.0f}px">' if nums else '<div class="dk-tiles">', ""]
                 while i < len(lines) and lines[i].startswith("!tile "):
                     a = [x.strip() for x in lines[i][6:].split("|")]
                     big = next((x[4:] for x in a if x.startswith("big=")), None)
@@ -160,7 +166,7 @@ class Deck:
         out = self.chain_row(int(opt["chain"]), where) if "chain" in opt else []
         out += ['<div class="dk-pair">']
         for key, role, lbl in (("bad", "pink", "Проблема"), ("good", "unc", "Ідея")):
-            out += [f'<div class="role-{role}">', f'<div class="lbl">{lbl}</div>', "", *pair[key], "", "</div>"]
+            out += [f'<div class="role-{role}">', f'<div class="lbl"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[key]}</svg></span>{lbl}</div>', "", *pair[key], "", "</div>"]
         return [*out, "</div>", "", *self.body(rest, where)], ""
 
     def pic(self, arg, title, lines, opt, where):
@@ -175,7 +181,7 @@ class Deck:
         if list((FIGS / "ext").glob(arg + ".*")) and not re.search(r"Джерело.*\]\(http", text):
             self.err.append(f"{where}: запозичений рисунок без «Джерело» з посиланням")
         w, h = Image.open(f).size
-        note = 22 + 33 * -(-len(re.sub(r"\]\([^)]*\)|\*\*", "", text)) // 96) if text.strip() else 0
+        note = 24 + 34 * -(-len(re.sub(r"\]\([^)]*\)|\*\*", "", text)) // 92) if text.strip() else 0
         under = min(STAGE_W, (BODY_H - note - PAD) * w / h + PAD)
         beside = min(STAGE_W - SIDE_W - 34, (BODY_H - PAD) * w / h + PAD)
         side = "side" in opt or ("under" not in opt and beside > 0.9 * under)      # збоку, якщо рисунок від цього не менший
@@ -210,7 +216,7 @@ class Deck:
         out = ['<div class="dk-terms">']
         for t, en, d in rows:
             out += ["<div>", *cell("t", f"**{t}**" + (f"<small>{html.escape(en)}</small>" if en else "")), *cell("d", d), "</div>"]
-        return [*out, "</div>", "", *self.body([s for s in lines if s.startswith("!")], where)], ""
+        return [*out, "</div>", "", *self.body([s for s in lines if s.startswith("!")], where)], " many" if len(rows) > 4 else ""
 
     def formula(self, arg, title, lines, opt, where):
         raw = "\n".join(lines)
@@ -304,6 +310,7 @@ class Deck:
             if kind not in ("title", "idea", "pic", "text", "table", "terms", "formula", "flow", "plan", "code", "widget"):
                 self.err.append(f"{where}: невідомий вид «{kind}»")
                 continue
+            self.compact = kind != "text"                             # поруч із формулою чи таблицею числа менші
             inner, attrs = getattr(self, kind)(arg, title, lines, opt, where)
             limit = {"text": 60, "pic": 60, "idea": 75, "table": 110, "code": 45}.get(kind, 100)
             if kind == "table" and sum(s.startswith("|") for s in lines) <= 7:
@@ -315,7 +322,7 @@ class Deck:
             meta.append(dict(t=t, part="" if kind == "title" else part, kind=kind))
             screens.append(title + "\n" + raw)
             if kind != "code":                                        # тире не починає рядок
-                inner = [s.replace(" — ", "\u00a0— ") for s in inner]
+                inner = [re.sub(r"(?<=\d) (?=(?:м|с|г|кг|Н|Гц|кГц|МГц|см|мм|км|мс|хв|год|тис|млн|%)(?![\w']))", "\u00a0", s.replace(" — ", "\u00a0— ")) for s in inner]
             page += ["", f'<Slide :n="{n}" :total="TOTAL" kind="{kind}" t="{html.escape(t)}" part="{html.escape(meta[-1]["part"])}"{attrs}>', "", *inner, "", "</Slide>"]
         run = 0
         for i, m in enumerate(meta, 1):
