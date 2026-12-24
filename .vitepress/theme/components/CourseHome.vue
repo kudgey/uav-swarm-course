@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /** Головна: карта курсу за блоками. */
 import { withBase } from 'vitepress'
+import { icon } from '../../look'
 
 const BLOCKS = [
   {
@@ -83,7 +84,7 @@ const SOURCES = [
 <template>
   <div class="uk-hero">
     <div class="uk-hero__eyebrow">КПІ ім. Ігоря Сікорського · магістратура · 2026/2027</div>
-    <h1>Машинне навчання у ройових системах БПЛА</h1>
+    <h1>Машинне навчання у <em>ройових системах БПЛА</em></h1>
     <p class="uk-hero__lead">
       Тринадцять модулів — від означення рою й математики його опису до навчених
       багатоагентних політик, їхніх меж і чесного вимірювання результату. Кожна
@@ -94,18 +95,17 @@ const SOURCES = [
     <p class="uk-hero__author">Kirill Riazanovskiy, PhD</p>
   </div>
 
-  <div class="uk-blocks">
-    <section v-for="b in BLOCKS" :key="b.code" class="uk-block">
-      <div class="uk-block__tag">БЛОК {{ b.code }}</div>
-      <h3>{{ b.name }}</h3>
-      <p class="uk-block__lead">{{ b.lead }}</p>
-      <ol>
-        <li v-for="l in b.items" :key="l.id">
-          <a :href="withBase(`/lectures/${l.id}`)">{{ l.t }}</a>
-        </li>
-      </ol>
-    </section>
-  </div>
+  <section v-for="b in BLOCKS" :key="b.code" class="uk-sec">
+    <h2 class="uk-sec__h">Блок {{ b.code }} · {{ b.name }}</h2>
+    <p class="uk-sec__lead">{{ b.lead }}</p>
+    <div class="uk-tiles">
+      <a v-for="l in b.items" :key="l.id" class="uk-tile" :href="withBase(`/lectures/${l.id}`)">
+        <span v-html="icon(l.id, 'lg')" />
+        <span class="uk-tile__n">Модуль {{ l.id }}</span>
+        <span class="uk-tile__t">{{ l.t }}</span>
+      </a>
+    </div>
+  </section>
 
   <div class="uk-facts">
     <div class="uk-fact"><b>13</b><span>модулів</span></div>
@@ -147,110 +147,83 @@ const SOURCES = [
 <style scoped>
 .uk-hero__author {
   margin-top: 1.4rem;
-  font-size: 0.95rem;
+  font-size: 15px;
   color: var(--vp-c-text-2);
-  border-left: 3px solid var(--uk-accent);
-  padding-left: 0.8rem;
 }
-.uk-block__lead {
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: var(--vp-c-text-3);
-  margin: 0 0 0.7rem;
+
+/* блоки курсу: заголовок, одне речення і плитки модулів зі значками */
+.uk-sec { margin-top: 56px; }
+.vp-doc .uk-sec__h {
+  margin: 0 0 6px; padding: 0; border: 0;
+  font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; color: var(--vp-c-text-1);
 }
-.uk-block ol { list-style: decimal; }
-.uk-block ol li::marker {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.78rem;
-  color: var(--vp-c-text-3);
+.uk-sec__lead { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: var(--vp-c-text-2); max-width: 760px; }
+.uk-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 16px; }
+.vp-doc a.uk-tile {
+  display: flex; flex-direction: column; gap: 6px; min-height: 196px; padding: 22px 22px 20px;
+  border-radius: 26px; background: var(--uk-card); box-shadow: var(--nd-shadow);
+  color: var(--vp-c-text-1); text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
 }
+.vp-doc a.uk-tile:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0, 0, 0, .04), 0 18px 44px rgba(20, 20, 60, .13); }
+.uk-tile :deep(.ic) { margin-bottom: auto; }
+.uk-tile__n { margin-top: 22px; font-size: 13.5px; font-weight: 600; color: var(--vp-c-text-3); }
+.uk-tile__t { font-size: 19px; line-height: 1.25; font-weight: 680; letter-spacing: -0.01em; text-wrap: balance; }
 
 .uk-facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 0.7rem;
-  margin: 2.5rem 0 0;
-  padding-top: 1.8rem;
-  border-top: 1px solid var(--uk-line);
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin: 56px 0 0;
 }
-.uk-fact { text-align: center; }
+.uk-fact { text-align: center; padding: 18px 12px; border-radius: 22px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
 .uk-fact b {
   display: block;
-  font-size: 1.75rem;
-  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 720;
   letter-spacing: -0.02em;
   color: var(--uk-accent);
   font-variant-numeric: tabular-nums;
 }
-.uk-fact span {
-  font-size: 0.8rem;
-  color: var(--vp-c-text-3);
-}
+.uk-fact span { font-size: 14px; color: var(--vp-c-text-3); }
 
 .uk-thesis {
-  margin-top: 2.4rem;
-  padding-top: 1.8rem;
-  border-top: 1px solid var(--uk-line);
-  font-size: 0.95rem;
-  line-height: 1.62;
-  color: var(--vp-c-text-2);
-  max-width: 72ch;
-}
-.uk-thesis__links {
-  margin-top: 1rem;
-  font-size: 0.9rem;
-}
-
-.uk-sources {
-  margin-top: 2.4rem;
-  padding-top: 1.8rem;
-  border-top: 1px solid var(--uk-line);
-}
-.uk-sources h2 {
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  margin: 0;
-  border: 0;
-  padding: 0;
-}
-.uk-sources__lead {
-  font-size: 0.88rem;
-  color: var(--vp-c-text-3);
-  margin: 0.4rem 0 1.1rem;
-  max-width: 72ch;
-}
-.uk-sources ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.9rem;
-}
-.uk-sources li {
-  margin: 0;
-  padding-left: 0.9rem;
-  border-left: 2px solid var(--uk-line);
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-.uk-src__a {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--vp-c-text-3);
-}
-.uk-sources li b {
-  font-weight: 600;
+  margin-top: 28px;
+  padding: 22px 26px;
+  border-radius: 24px;
+  background: var(--uk-accent-soft);
+  font-size: 17px;
+  line-height: 1.6;
   color: var(--vp-c-text-1);
 }
-.uk-src__v {
-  color: var(--vp-c-text-3);
-  font-size: 0.82rem;
+.uk-thesis p { margin: 0; }
+.uk-thesis__links { margin-top: 12px !important; font-size: 15.5px; }
+
+.uk-sources { margin-top: 56px; }
+.vp-doc .uk-sources h2 {
+  font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--vp-c-text-1);
+  margin: 0; border: 0; padding: 0;
 }
+.uk-sources__lead { font-size: 16px; color: var(--vp-c-text-2); margin: 6px 0 18px; max-width: 760px; }
+.uk-sources ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.uk-sources li {
+  margin: 0; padding: 18px 20px; border-radius: 22px; background: var(--uk-card); box-shadow: var(--nd-shadow);
+  font-size: 15px; line-height: 1.5;
+}
+.uk-src__a { display: block; font-size: 13.5px; font-weight: 600; color: var(--uk-accent); margin-bottom: 2px; }
+.uk-sources li b { font-weight: 650; color: var(--vp-c-text-1); }
+.uk-src__v { color: var(--vp-c-text-3); font-size: 14px; }
 .uk-src__v::before { content: ' · '; }
-.uk-src__d {
-  display: block;
-  margin-top: 0.2rem;
-  color: var(--vp-c-text-2);
+.uk-src__d { display: block; margin-top: 6px; color: var(--vp-c-text-2); }
+
+@media (max-width: 640px) {
+  .uk-tiles { grid-template-columns: 1fr; gap: 12px; }
+  .vp-doc a.uk-tile { min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; padding: 16px 18px; }
+  .uk-tile :deep(.ic) { margin: 0; width: 48px; height: 48px; border-radius: 14px; }
+  .uk-tile__n { margin: 0; flex: 1 1 auto; }
+  .uk-tile__t { flex-basis: 100%; font-size: 17.5px; }
+  .vp-doc .uk-sec__h, .vp-doc .uk-sources h2 { font-size: 24px; }
+  .uk-sources ul { grid-template-columns: 1fr; }
 }
 </style>

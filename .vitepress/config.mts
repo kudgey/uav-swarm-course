@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { icon, lookKey } from './look'
 
 // base потрібен і поза themeConfig — теги <head> не проходять через withBase.
 const base = process.env.BASE ?? '/'
@@ -18,6 +19,10 @@ export default defineConfig({
   ignoreDeadLinks: [/\.ipynb$/],
   // README — службовий файл репозиторію, не сторінка курсу.
   srcExclude: ['README.md'],
+  // Клас сторінки: nd — новий вигляд, t-NN — кольори модуля (theme/look.css, tools/gen_look.py).
+  transformPageData(page) {
+    page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
+  },
   markdown: {
     math: true,
     lineNumbers: true,
@@ -26,7 +31,7 @@ export default defineConfig({
   },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
-    ['meta', { name: 'theme-color', content: '#3D4EC4' }],
+    ['meta', { name: 'theme-color', content: '#f5f5f7' }],
     ['meta', { property: 'og:title', content: 'Машинне навчання у ройових системах БПЛА' }]
   ],
   themeConfig: {
@@ -39,45 +44,45 @@ export default defineConfig({
       {
         text: 'Курс',
         items: [
-          { text: 'Огляд і структура', link: '/' },
-          { text: 'Лабораторні роботи', link: '/labs' }
+          { text: `${icon('home')}<span class="tx">Огляд і структура</span>`, link: '/' },
+          { text: `${icon('labs')}<span class="tx">Лабораторні роботи</span>`, link: '/labs' }
         ]
       },
       {
         text: 'Блок A · Рій як система',
         collapsed: false,
         items: [
-          { text: '01 · Вступ до роїв БПЛА', link: '/lectures/01' },
-          { text: '02 · Математичні основи роїв БПЛА', link: '/lectures/02' },
-          { text: '03 · Керування роєм: строї та топології', link: '/lectures/03' }
+          { text: `${icon('01')}<span class="tx">01 · Вступ до роїв БПЛА</span>`, link: '/lectures/01' },
+          { text: `${icon('02')}<span class="tx">02 · Математичні основи роїв БПЛА</span>`, link: '/lectures/02' },
+          { text: `${icon('03')}<span class="tx">03 · Керування роєм: строї та топології</span>`, link: '/lectures/03' }
         ]
       },
       {
         text: 'Блок B · Навчання з підкріпленням',
         collapsed: false,
         items: [
-          { text: '04 · Навчання з підкріпленням: основи', link: '/lectures/04' },
-          { text: '05 · Глибоке навчання з підкріпленням: від DQN до PPO', link: '/lectures/05' },
-          { text: '06 · Багатоагентне навчання: моделі та виклики', link: '/lectures/06' },
-          { text: '07 · Глибоке навчання з підкріпленням для БПЛА', link: '/lectures/07' }
+          { text: `${icon('04')}<span class="tx">04 · Навчання з підкріпленням: основи</span>`, link: '/lectures/04' },
+          { text: `${icon('05')}<span class="tx">05 · Глибоке навчання з підкріпленням: від DQN до PPO</span>`, link: '/lectures/05' },
+          { text: `${icon('06')}<span class="tx">06 · Багатоагентне навчання: моделі та виклики</span>`, link: '/lectures/06' },
+          { text: `${icon('07')}<span class="tx">07 · Глибоке навчання з підкріпленням для БПЛА</span>`, link: '/lectures/07' }
         ]
       },
       {
         text: 'Блок C · Рій, що навчається',
         collapsed: false,
         items: [
-          { text: '08 · Багатоагентний градієнт політики', link: '/lectures/08' },
-          { text: '09 · Багатоагентне навчання для роїв БПЛА', link: '/lectures/09' },
-          { text: '10 · Практика багатоагентного навчання', link: '/lectures/10' },
-          { text: '11 · Конкретні задачі роїв', link: '/lectures/11' }
+          { text: `${icon('08')}<span class="tx">08 · Багатоагентний градієнт політики</span>`, link: '/lectures/08' },
+          { text: `${icon('09')}<span class="tx">09 · Багатоагентне навчання для роїв БПЛА</span>`, link: '/lectures/09' },
+          { text: `${icon('10')}<span class="tx">10 · Практика багатоагентного навчання</span>`, link: '/lectures/10' },
+          { text: `${icon('11')}<span class="tx">11 · Конкретні задачі роїв</span>`, link: '/lectures/11' }
         ]
       },
       {
         text: 'Блок D · Надійність і реалізація',
         collapsed: false,
         items: [
-          { text: '12 · Безпека та робастність роїв БПЛА', link: '/lectures/12' },
-          { text: '13 · Реалізація та інструменти', link: '/lectures/13' }
+          { text: `${icon('12')}<span class="tx">12 · Безпека та робастність роїв БПЛА</span>`, link: '/lectures/12' },
+          { text: `${icon('13')}<span class="tx">13 · Реалізація та інструменти</span>`, link: '/lectures/13' }
         ]
       }
     ],

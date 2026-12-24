@@ -1,6 +1,7 @@
-import { h, defineAsyncComponent } from 'vue'
+import { h, defineAsyncComponent, defineComponent } from 'vue'
 import DefaultTheme from 'vitepress/theme'
-import type { Theme } from 'vitepress'
+import { useData, type Theme } from 'vitepress'
+import { icon, lookKey } from '../look'
 
 import '@fontsource/ibm-plex-sans/400.css'
 import '@fontsource/ibm-plex-sans/500.css'
@@ -8,6 +9,8 @@ import '@fontsource/ibm-plex-sans/600.css'
 import '@fontsource/ibm-plex-serif/400.css'
 import '@fontsource/jetbrains-mono/400.css'
 import './style.css'
+import './look.css'
+import './design.css'
 
 import CourseHome from './components/CourseHome.vue'
 import Figure from './components/Figure.vue'
@@ -32,11 +35,17 @@ export default {
   extends: DefaultTheme,
   // Кнопка режиму презентації монтується глобально, а не вручну на сторінці:
   // так вона доступна й на головній, і на кожній лекції.
-  Layout() {
-    return h(DefaultTheme.Layout, null, {
-      'layout-bottom': () => h(PresToggle)
-    })
-  },
+  // Новий вигляд: кольорова пляма вгорі (aura) і значок модуля над заголовком лекції.
+  Layout: defineComponent({
+    setup() {
+      const { page } = useData()
+      return () => h(DefaultTheme.Layout, null, {
+        'layout-top': () => h('div', { class: 'aura', 'aria-hidden': 'true' }),
+        'doc-before': () => h('div', { class: 'nd-head', innerHTML: icon(lookKey(page.value.relativePath), 'xl') }),
+        'layout-bottom': () => h(PresToggle)
+      })
+    }
+  }),
   enhanceApp({ app }) {
     app.component('CourseHome', CourseHome)
     app.component('Figure', Figure)
