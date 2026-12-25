@@ -29,5 +29,6 @@ function toggle() {
       <path :d="side === 'left' ? 'M9 4v16' : 'M15 4v16'" />
       <path :d="(side === 'left') === hidden ? 'M13.5 9.5 16 12l-2.5 2.5' : 'M16 9.5 13.5 12l2.5 2.5'" :transform="side === 'right' ? 'translate(-6 0)' : undefined" />
     </svg>
+    {{ side === 'left' ? 'Меню' : 'Зміст' }}
   </button>
 </template>
