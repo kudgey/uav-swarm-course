@@ -47,6 +47,9 @@ export default defineConfig({
   srcExclude: ['README.md'],
   // Клас сторінки: nd — новий вигляд, t-NN — кольори модуля (theme/look.css, tools/gen_look.py).
   transformPageData(page) {
+    // картки «Попередній / Наступний модуль» — лише між лекціями
+    if (page.relativePath === 'lectures/01.md') page.frontmatter.prev = false
+    if (page.relativePath === 'labs.md') page.frontmatter.prev = page.frontmatter.next = false
     if (page.frontmatter.layout !== 'deck') page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
   },
   markdown: {
@@ -56,6 +59,16 @@ export default defineConfig({
     image: { lazyLoading: true },
     // MathJax ставить кожну кириличну літеру окремо з кроком 600, і «верт» розповзається; зшиваємо слово в один напис.
     config(md) {
+      // рядок «Спочатку прочитайте / Продовження теми» — після заголовка лекції та її вступу
+      md.core.ruler.push('lecture_links', state => {
+        if (!/^lectures\/\d\d\.md$/.test(state.env?.relativePath ?? '')) return
+        const ts = state.tokens, h = ts.findIndex(t => t.type === 'heading_close' && t.tag === 'h1')
+        if (h < 0) return
+        const i = ts[h + 1]?.type === 'paragraph_open' ? ts.findIndex((t, k) => k > h && t.type === 'paragraph_close') : h
+        const t = new state.Token('html_block', '', 0)
+        t.content = '<LectureLinks />\n'
+        ts.splice(i + 1, 0, t)
+      })
       for (const k of ['math_inline', 'math_block']) {
         const old = md.renderer.rules[k]
         if (old) md.renderer.rules[k] = (...a) => old(...a).replace(CYR, run => {

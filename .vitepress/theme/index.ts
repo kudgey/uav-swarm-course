@@ -10,6 +10,7 @@ import '@fontsource/jetbrains-mono/400.css'
 import './style.css'
 import './look.css'
 import './design.css'
+import './glass.css'
 
 import CourseHome from './components/CourseHome.vue'
 import Figure from './components/Figure.vue'
@@ -29,6 +30,7 @@ import CodeFold from './components/CodeFold.vue'
 import PPOClipLab from './components/PPOClipLab.vue'
 import MarsSweepLab from './components/MarsSweepLab.vue'
 import PresToggle from './components/PresToggle.vue'
+import LectureLinks from './components/LectureLinks.vue'
 import PresButton from './components/PresButton.vue'
 import Deck from './deck/Deck.vue'
 import Slide from './deck/Slide.vue'
@@ -52,6 +54,7 @@ export default {
   enhanceApp({ app }) {
     app.component('CourseHome', CourseHome)
     app.component('Figure', Figure)
+    app.component('LectureLinks', LectureLinks)
     app.component('Flow', Flow)
     app.component('BoidsLab', BoidsLab)
     app.component('ConsensusLab', ConsensusLab)

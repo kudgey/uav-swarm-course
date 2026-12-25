@@ -1,0 +1,71 @@
+/* «Рідке скло» (25.12.2026) — за рекомендаціями Apple HIG і зразком конспекту Modern AI.
+   Скло лише в шару керування: бічне меню, верхня панель, пошук, спадні списки, кнопки презентації.
+   Картки з текстом, схеми, таблиці, код і розрахунки лишаються суцільними. */
+:root {
+  --g-fill: linear-gradient(165deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .34) 45%, rgba(255, 255, 255, .46)); --g-thick: rgba(255, 255, 255, .86);
+  --g-rim: inset 0 1px 0 rgba(255, 255, 255, .95), inset 1px 0 0 rgba(255, 255, 255, .45), inset -1px 0 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(255, 255, 255, .95);
+  --g-drop: 0 2px 6px rgba(0, 0, 0, .05), 0 18px 50px rgba(20, 20, 60, .16); --g-pill: 0 1px 2px rgba(0, 0, 0, .05), 0 8px 26px rgba(20, 20, 60, .12);
+  --g-on: rgba(255, 255, 255, .66); --g-on-sh: inset 0 1px 0 #fff, 0 1px 5px rgba(20, 20, 60, .12);
+}
+.dark {
+  --g-fill: linear-gradient(165deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .045) 45%, rgba(255, 255, 255, .075)); --g-thick: rgba(36, 36, 43, .9);
+  --g-rim: inset 0 1px 0 rgba(255, 255, 255, .30), inset 1px 0 0 rgba(255, 255, 255, .09), inset -1px 0 0 rgba(255, 255, 255, .09), inset 0 -1px 0 rgba(255, 255, 255, .30);
+  --g-drop: 0 2px 6px rgba(0, 0, 0, .25), 0 20px 54px rgba(0, 0, 0, .5); --g-pill: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 26px rgba(0, 0, 0, .35);
+  --g-on: rgba(255, 255, 255, .15); --g-on-sh: inset 0 1px 0 rgba(255, 255, 255, .25), 0 1px 6px rgba(0, 0, 0, .25);
+}
+
+/* колір лекції під меню: закріплений, при прокручуванні не від'їжджає */
+@media (min-width: 960px) {
+  .nd:has(.VPSidebar)::before { content: ""; position: fixed; z-index: -1; pointer-events: none; top: 0; bottom: 0; left: max(0px, calc((100vw - var(--vp-layout-max-width)) / 2)); width: 470px; --ga: var(--tc); --gb: var(--tc2);
+    background:
+      radial-gradient(270px 230px at 70px 16%, color-mix(in srgb, var(--ga) 58%, transparent), transparent 72%),
+      radial-gradient(260px 260px at 300px 46%, color-mix(in srgb, var(--gb) 50%, transparent), transparent 72%),
+      radial-gradient(290px 250px at 80px 84%, color-mix(in srgb, color-mix(in srgb, var(--ga) 70%, var(--gb)) 60%, transparent), transparent 72%);
+    opacity: .62; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 58%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 58%, transparent); }
+  .dark .nd:has(.VPSidebar)::before { opacity: .55; }
+}
+@media (min-width: 960px) and (max-width: 1440px) { .nd:has(.VPSidebar)::before { -webkit-mask: linear-gradient(90deg, #000 58%, transparent); mask: linear-gradient(90deg, #000 58%, transparent); } }
+/* у темній темі яскраві теплі кольори під склом приглушено, інакше сірі підписи меню втрачають контраст */
+@supports (color: oklch(from red l c h)) { .dark .nd:has(.VPSidebar)::before { --ga: oklch(from var(--tc) min(l, .5) c h); --gb: oklch(from var(--tc2) min(l, .5) c h); } }
+
+/* меню */
+.nd .VPSidebar { background: var(--g-fill); border-color: transparent; box-shadow: var(--g-rim), var(--g-drop); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); }
+.nd .VPSidebarItem.level-0 > .item > .text { color: #4a4a50; } .dark .nd .VPSidebarItem.level-0 > .item > .text { color: #c8c8d0; }
+.nd .VPSidebarItem.level-1.is-active .link { background: var(--g-on); box-shadow: var(--g-on-sh); }
+
+/* верхня панель: те саме скло; під нею текст сторінки розмивається і тане */
+.nd .VPNavBarTitle .title, .nd .VPNavBarSearchButton, .nd .VPNavBarSearch .DocSearch-Button, .nd .VPNavBarMenu, .nd .VPNavBarAppearance, .nd .VPNavBarHamburger, .nd .VPNavBarExtra > .button, .nd .uk-pres-toggle {
+  background: var(--g-fill) !important; border-color: transparent !important; box-shadow: var(--g-rim), var(--g-pill); -webkit-backdrop-filter: blur(18px) saturate(1.7); backdrop-filter: blur(18px) saturate(1.7); }
+.nd .VPNavBar::before { inset: 0 0 -26px; opacity: 1; background: linear-gradient(color-mix(in srgb, var(--vp-c-bg) 78%, transparent) 40%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  -webkit-mask: linear-gradient(#000 58%, transparent); mask: linear-gradient(#000 58%, transparent); }
+.nd .VPLocalNav > .container::before { background: var(--g-fill); border-color: transparent; box-shadow: var(--g-rim), var(--g-pill); }
+
+/* спливне: пошук і спадні списки — товсте скло, бо всередині текст */
+.nd .VPMenu, .nd .VPLocalNavOutlineDropdown .items { background: var(--g-thick); border: 0; box-shadow: var(--g-rim), var(--g-drop); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); }
+div.VPLocalSearchBox div.shell { background: var(--g-thick); box-shadow: var(--g-rim), var(--g-drop); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); }
+
+/* презентація: скло лише в кнопок керування */
+html .dk-nav button, html .dk-parts button { background: var(--g-fill); border-color: transparent; box-shadow: var(--g-rim), var(--g-pill); -webkit-backdrop-filter: blur(18px) saturate(1.7); backdrop-filter: blur(18px) saturate(1.7); }
+
+/* «Спочатку прочитайте / Продовження теми» під заголовком лекції */
+.nd .uk-rel { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 18px 0 0; font: 400 15px/1.45 var(--nd-font); }
+.nd .uk-rel > span { display: inline-flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; }
+.nd .uk-rel i { font-style: normal; color: var(--vp-c-text-2); }
+.nd .vp-doc .uk-rel a { font-weight: 560; text-decoration: none; color: color-mix(in oklab, var(--tct) 86%, #000); } .dark .nd .vp-doc .uk-rel a { color: var(--tct); }
+html:not(.dark) .nd .VPNavBarMenuLink.active { color: color-mix(in oklab, var(--tct) 86%, #000); } .nd .vp-doc .uk-rel a:hover { text-decoration: underline; } .nd .uk-rel a::after { content: " ›"; }
+
+/* телефон: закріплена смужка «Розділи / На цій сторінці» — текст над нею й під нею так само тане */
+@media (max-width: 959px) {
+  .nd .VPLocalNav::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -20px 0 -16px; background: linear-gradient(color-mix(in srgb, var(--vp-c-bg) 82%, transparent) 55%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask: linear-gradient(transparent, #000 20px, #000 66%, transparent); mask: linear-gradient(transparent, #000 20px, #000 66%, transparent); }
+}
+@media (max-width: 959px) { .nd .VPSidebar { background: color-mix(in srgb, var(--uk-card) 72%, transparent); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); } }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .nd .VPSidebar, .nd .VPNavBarTitle .title, .nd .VPNavBarSearchButton, .nd .VPNavBarSearch .DocSearch-Button, .nd .VPNavBarMenu, .nd .VPNavBarAppearance, .nd .VPNavBarHamburger, .nd .VPNavBarExtra > .button, .nd .uk-pres-toggle,
+  .nd .VPMenu, .nd .VPLocalNavOutlineDropdown .items, .nd .VPLocalNav > .container::before, div.VPLocalSearchBox div.shell, html .dk-nav button, html .dk-parts button {
+    background: var(--uk-card) !important; border-color: var(--vp-c-border) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nd:has(.VPSidebar)::before { display: none; }
+  .nd .VPNavBar::before { background: var(--vp-c-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nd .VPSidebarItem.level-1.is-active .link { background: var(--uk-fill); }
+}
+@media print { .nd::before, .nd .uk-rel { display: none !important; } }
