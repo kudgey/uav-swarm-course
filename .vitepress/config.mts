@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { lookKey } from './look'
 import { labsMenu } from './labs'
+import { ogHead, ogText } from './og'
 
 // base потрібен і поза themeConfig — теги <head> не проходять через withBase.
 const base = process.env.BASE ?? '/'
@@ -47,7 +48,9 @@ export default defineConfig({
   // README — службовий файл репозиторію, не сторінка курсу.
   srcExclude: ['README.md'],
   // Клас сторінки: nd — новий вигляд, t-NN — кольори модуля (theme/look.css, tools/gen_look.py).
+  transformHead: ({ pageData }) => ogHead(pageData),
   transformPageData(page) {
+    page.description = ogText(page)
     // картки «Попередній / Наступний модуль» — лише між лекціями
     if (page.relativePath === 'lectures/01.md') page.frontmatter.prev = false
     if (page.relativePath === 'labs.md') page.frontmatter.prev = page.frontmatter.next = false
@@ -86,7 +89,6 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', href: base + 'apple-touch-icon.png' }],
     ['meta', { name: 'theme-color', content: '#f5f5f7' }],
-    ['meta', { property: 'og:title', content: 'Машинне навчання у ройових системах БПЛА' }]
   ],
   themeConfig: {
     slides,
