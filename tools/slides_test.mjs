@@ -35,6 +35,7 @@ const look = () => p.evaluate(() => {
   if (!s) return { n: 0, r: ['немає поточного екрана'] }
   const slide = s.querySelector('.dk-slide').getBoundingClientRect(), sc = slide.width / 1280     // пороги — у пікселях сцени
   const head = s.querySelector('header')?.getBoundingClientRect(), cap = s.querySelector('.dk-cap')?.getBoundingClientRect()
+  const num = s.querySelector('.dk-slide > footer')       // номер екрана стоїть у рядку розділу, у смузі шапки
   const vis = el => { const c = getComputedStyle(el); return c.visibility !== 'hidden' && c.display !== 'none' && Number(c.opacity) > 0.05 }
   const seen = new Set()
   const say = m => { if (!seen.has(m) && seen.size < 6) { seen.add(m); r.push(m) } }
@@ -46,11 +47,21 @@ const look = () => p.evaluate(() => {
     const q = range.getBoundingClientRect(); if (!q.width) continue
     const name = t.data.trim().slice(0, 32)
     if (q.right > slide.right - 12 * sc || q.left < slide.left + 12 * sc || q.bottom > slide.bottom - 8 * sc || q.top < slide.top + 4 * sc) say(`за краєм: «${name}»`)
-    if (head && !el.closest('header') && q.top < head.bottom + 4 * sc) say(`на заголовку: «${name}»`)
+    if (head && !el.closest('header') && !num?.contains(el) && q.top < head.bottom + 4 * sc) say(`на заголовку: «${name}»`)
     if (cap && !el.closest('.dk-cap') && q.bottom > cap.top + 3 * sc && q.top < cap.bottom - 3 * sc && q.right > cap.left + 3 * sc && q.left < cap.right - 3 * sc) say(`на підписі: «${name}»`)
     const svg = el.closest('svg:not(mjx-container svg)'), k = svg && svg.viewBox.baseVal.width ? svg.getBoundingClientRect().width / svg.viewBox.baseVal.width / sc : (el.closest('.dk-zoom') ? parseFloat(getComputedStyle(el.closest('.dk-zoom')).zoom) || 1 : 1)
     const px = parseFloat(getComputedStyle(el).fontSize) * k
     if (px < 13 && !el.closest('mjx-container')) say(`дрібно ${px.toFixed(1)} px: «${name}»`)
+  }
+  if (num && vis(num)) {                                   // номер не накриває розділ, заголовок і вміст: порівнюємо самі рядки тексту, а не блок шапки з відступом
+    const lines = n => { const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()].filter(q => q.width) }
+    const own = lines(num), hit = q => own.some(o => q.right > o.left + sc && q.left < o.right - sc && q.bottom > o.top + 2 * sc && q.top < o.bottom - 2 * sc)
+    const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT)
+    while (w.nextNode()) {
+      const t = w.currentNode, el = t.parentElement
+      if (t.data.trim() && el && !num.contains(el) && !el.closest('mjx-assistive-mml, style, script') && vis(el) && lines(t).some(hit)) say(`номер екрана на тексті: «${t.data.trim().slice(0, 32)}»`)
+    }
+    for (const e of s.querySelectorAll('img, canvas, table, pre, input, button, mjx-container > svg, .dk-widget svg, .dk-tile')) if (vis(e) && hit(e.getBoundingClientRect())) say(`номер екрана на вмісті: ${e.tagName.toLowerCase()}`)
   }
   for (const f of s.querySelectorAll('.dk-formula .f, .dk-cols > div, .dk-tile, .dk-pair > div, .dk-chain > div, .dk-map .row > div, .dk-flow > div, .dk-terms > div, td')) {   // формула чи довге слово не вилазить зі своєї рамки
     const b = f.getBoundingClientRect()
