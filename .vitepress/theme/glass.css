@@ -40,6 +40,9 @@
   -webkit-mask: linear-gradient(#000 58%, transparent); mask: linear-gradient(#000 58%, transparent); }
 .nd .VPLocalNav > .container::before { background: var(--g-fill); border-color: transparent; box-shadow: var(--g-rim), var(--g-pill); }
 
+@supports (animation-timeline: scroll()) { @media (max-width: 959px) { .nd .VPLocalNav::before { animation: uk-melt linear both; animation-timeline: scroll(root); animation-range: 0 90px; } } }
+@keyframes uk-melt { from { opacity: 0; } to { opacity: 1; } }
+
 /* спливне: пошук і спадні списки — товсте скло, бо всередині текст */
 .nd .VPMenu, .nd .VPLocalNavOutlineDropdown .items { background: var(--g-thick); border: 0; box-shadow: var(--g-rim), var(--g-drop); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); }
 div.VPLocalSearchBox div.shell { background: var(--g-thick); box-shadow: var(--g-rim), var(--g-drop); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); }
@@ -52,7 +55,8 @@ html .dk-nav button, html .dk-parts button { background: var(--g-fill); border-c
 .nd .uk-rel > span { display: inline-flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; }
 .nd .uk-rel i { font-style: normal; color: var(--vp-c-text-2); }
 .nd .vp-doc .uk-rel a { font-weight: 560; text-decoration: none; color: color-mix(in oklab, var(--tct) 86%, #000); } .dark .nd .vp-doc .uk-rel a { color: var(--tct); }
-html:not(.dark) .nd .VPNavBarMenuLink.active { color: color-mix(in oklab, var(--tct) 86%, #000); } .nd .vp-doc .uk-rel a:hover { text-decoration: underline; } .nd .uk-rel a::after { content: " ›"; }
+html:not(.dark) .nd .VPNavBarMenuLink.active { color: color-mix(in oklab, var(--tct) 86%, #000); }
+.dark .nd .VPNavBarMenuLink.active { color: color-mix(in oklab, var(--tct) 78%, #fff); } .nd .vp-doc .uk-rel a:hover { text-decoration: underline; } .nd .uk-rel a::after { content: " ›"; }
 
 /* телефон: закріплена смужка «Розділи / На цій сторінці» — текст над нею й під нею так само тане */
 @media (max-width: 959px) {
