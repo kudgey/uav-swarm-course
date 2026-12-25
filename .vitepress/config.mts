@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { lookKey } from './look'
+import { labsMenu } from './labs'
 
 // base потрібен і поза themeConfig — теги <head> не проходять через withBase.
 const base = process.env.BASE ?? '/'
@@ -90,9 +91,9 @@ export default defineConfig({
     outline: { level: [2, 3], label: 'На цій сторінці' },
     nav: [
       { text: 'Лекції', link: '/lectures/01', activeMatch: '^/lectures/' },
-      { text: 'Лабораторні', link: '/labs' }
+      { text: 'Лабораторні', link: '/labs', activeMatch: '^/labs' }
     ],
-    sidebar: [
+    sidebar: labsMenu([
       {
         text: 'Курс',
         items: [
@@ -137,7 +138,7 @@ export default defineConfig({
           { text: '13 · Реалізація та інструменти', link: '/lectures/13' }
         ]
       }
-    ],
+    ]),
     docFooter: { prev: 'Попередній модуль', next: 'Наступний модуль' },
     darkModeSwitchLabel: 'Тема',
     lightModeSwitchTitle: 'Світла тема',

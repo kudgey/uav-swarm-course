@@ -1,4 +1,4 @@
 // Тема кольорів кожного модуля (новий вигляд, 24.12.2026). Ключ — номер модуля, «home» чи «labs»; клас t-<ключ>
 // задає --tc, --tc2 (кольори) і --tct (колір тексту з контрастом ≥ 4,5:1) — theme/look.css, згенерований tools/gen_look.py.
 // Значків у модулів немає (користувач, 24.12.2026): іконка лише там, де без неї губиться сенс, — кнопки керування.
-export const lookKey = (path: string) => /^lectures\/(\d\d)\.md$/.exec(path)?.[1] ?? (path === 'labs.md' ? 'labs' : 'home')
+export const lookKey = (path: string) => /^lectures\/(\d\d)\.md$/.exec(path)?.[1] ?? (path === 'labs.md' || path.startsWith('labs/') ? 'labs' : 'home')

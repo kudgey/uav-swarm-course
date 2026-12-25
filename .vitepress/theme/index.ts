@@ -11,7 +11,8 @@ import './style.css'
 import './look.css'
 import './design.css'
 import './glass.css'
-import './common.css'      // спільний вигляд чотирьох курсів, останнім
+import './common.css'      // спільний вигляд чотирьох курсів
+import './labs.css'        // сторінки лабораторних, теж спільні
 
 import CourseHome from './components/CourseHome.vue'
 import Figure from './components/Figure.vue'
@@ -32,6 +33,10 @@ import PPOClipLab from './components/PPOClipLab.vue'
 import MarsSweepLab from './components/MarsSweepLab.vue'
 import LectureLinks from './components/LectureLinks.vue'
 import PresButton from './components/PresButton.vue'
+import LabHead from './components/LabHead.vue'
+import LabLinks from './components/LabLinks.vue'
+import LabNav from './components/LabNav.vue'
+import LabSteps from './components/LabSteps.vue'
 import PanelToggle from './components/PanelToggle.vue'
 import Deck from './deck/Deck.vue'
 import Slide from './deck/Slide.vue'
@@ -56,6 +61,10 @@ export default {
   enhanceApp({ app }) {
     app.component('CourseHome', CourseHome)
     app.component('Figure', Figure)
+    app.component('LabHead', LabHead)
+    app.component('LabLinks', LabLinks)
+    app.component('LabNav', LabNav)
+    app.component('LabSteps', LabSteps)
     app.component('LectureLinks', LectureLinks)
     app.component('Flow', Flow)
     app.component('BoidsLab', BoidsLab)
