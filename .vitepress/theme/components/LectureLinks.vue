@@ -11,7 +11,7 @@ const rows = computed(() => [['Спочатку прочитайте', 0], ['П�
 </script>
 
 <template>
-  <div v-if="rows.length" class="uk-rel">
-    <span v-for="r in rows" :key="r.t"><i>{{ r.t }}</i><a v-for="k in r.ks" :key="k" :href="withBase(`/lectures/${k}`)">{{ title(k) }}</a></span>
-  </div>
+  <nav v-if="rows.length" class="uk-rel" aria-label="Пов'язані лекції">
+    <p v-for="r in rows" :key="r.t"><span>{{ r.t }}</span><a v-for="k in r.ks" :key="k" :href="withBase(`/lectures/${k}`)">{{ title(k) }}</a></p>
+  </nav>
 </template>

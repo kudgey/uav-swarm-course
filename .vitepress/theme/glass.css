@@ -34,7 +34,7 @@
 .nd .VPSidebarItem.level-1.is-active .link { background: var(--g-on); box-shadow: var(--g-on-sh); }
 
 /* верхня панель: те саме скло; під нею текст сторінки розмивається і тане */
-.nd .VPNavBarTitle .title, .nd .VPNavBarSearchButton, .nd .VPNavBarSearch .DocSearch-Button, .nd .VPNavBarMenu, .nd .VPNavBarAppearance, .nd .VPNavBarHamburger, .nd .VPNavBarExtra > .button, .nd .uk-pres-toggle {
+.nd .VPNavBarTitle .title, .nd .VPNavBarSearchButton, .nd .VPNavBarSearch .DocSearch-Button, .nd .VPNavBarMenu, .nd .VPNavBarAppearance, .nd .VPNavBarHamburger, .nd .VPNavBarExtra > .button {
   background: var(--g-fill) !important; border-color: transparent !important; box-shadow: var(--g-rim), var(--g-pill); -webkit-backdrop-filter: blur(18px) saturate(1.7); backdrop-filter: blur(18px) saturate(1.7); }
 .nd .VPNavBar::before { inset: 0 0 -26px; opacity: 1; background: linear-gradient(color-mix(in srgb, var(--vp-c-bg) 78%, transparent) 40%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   -webkit-mask: linear-gradient(#000 58%, transparent); mask: linear-gradient(#000 58%, transparent); }
@@ -51,12 +51,8 @@ div.VPLocalSearchBox div.shell { background: var(--g-thick); box-shadow: var(--g
 html .dk-nav button, html .dk-parts button { background: var(--g-fill); border-color: transparent; box-shadow: var(--g-rim), var(--g-pill); -webkit-backdrop-filter: blur(18px) saturate(1.7); backdrop-filter: blur(18px) saturate(1.7); }
 
 /* «Спочатку прочитайте / Продовження теми» під заголовком лекції */
-.nd .uk-rel { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 18px 0 0; font: 400 15px/1.45 var(--nd-font); }
-.nd .uk-rel > span { display: inline-flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; }
-.nd .uk-rel i { font-style: normal; color: var(--vp-c-text-2); }
-.nd .vp-doc .uk-rel a { font-weight: 560; text-decoration: none; color: color-mix(in oklab, var(--tct) 86%, #000); } .dark .nd .vp-doc .uk-rel a { color: var(--tct); }
 html:not(.dark) .nd .VPNavBarMenuLink.active { color: color-mix(in oklab, var(--tct) 86%, #000); }
-.dark .nd .VPNavBarMenuLink.active { color: color-mix(in oklab, var(--tct) 78%, #fff); } .nd .vp-doc .uk-rel a:hover { text-decoration: underline; } .nd .uk-rel a::after { content: " ›"; }
+.dark .nd .VPNavBarMenuLink.active { color: color-mix(in oklab, var(--tct) 78%, #fff); }
 
 /* телефон: закріплена смужка «Розділи / На цій сторінці» — текст над нею й під нею так само тане */
 @media (max-width: 959px) {
@@ -65,11 +61,14 @@ html:not(.dark) .nd .VPNavBarMenuLink.active { color: color-mix(in oklab, var(--
 @media (max-width: 959px) { .nd .VPSidebar { background: color-mix(in srgb, var(--uk-card) 72%, transparent); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); } }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .nd .VPSidebar, .nd .VPNavBarTitle .title, .nd .VPNavBarSearchButton, .nd .VPNavBarSearch .DocSearch-Button, .nd .VPNavBarMenu, .nd .VPNavBarAppearance, .nd .VPNavBarHamburger, .nd .VPNavBarExtra > .button, .nd .uk-pres-toggle,
-  .nd .VPMenu, .nd .VPLocalNavOutlineDropdown .items, .nd .VPLocalNav > .container::before, div.VPLocalSearchBox div.shell, html .dk-nav button, html .dk-parts button {
+  .nd .VPSidebar, .nd .VPNavBarTitle .title, .nd .VPNavBarSearchButton, .nd .VPNavBarSearch .DocSearch-Button, .nd .VPNavBarMenu, .nd .VPNavBarAppearance, .nd .VPNavBarHamburger, .nd .VPNavBarExtra > .button, .nd .VPMenu, .nd .VPLocalNavOutlineDropdown .items, .nd .VPLocalNav > .container::before, div.VPLocalSearchBox div.shell, html .dk-nav button, html .dk-parts button {
     background: var(--uk-card) !important; border-color: var(--vp-c-border) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .nd:has(.VPSidebar)::before { display: none; }
   .nd .VPNavBar::before { background: var(--vp-c-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .nd .VPSidebarItem.level-1.is-active .link { background: var(--uk-fill); }
 }
-@media print { .nd::before, .nd .uk-rel { display: none !important; } }
+@media print { .nd::before { display: none !important; } }
+
+/* назва курсу довша за інші: кнопка згортання меню стає після неї */
+@media (min-width: 960px) { .nd .VPNavBar.has-sidebar .uk-panel-btn.left { margin-left: 22px; } }
+@media (min-width: 1280px) and (max-width: 1365px) { .nd .VPNavBar.has-sidebar .uk-panel-btn.left { margin-left: 34px; } }

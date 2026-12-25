@@ -94,9 +94,10 @@ const SOURCES = [
     <p class="uk-hero__author">Kirill Riazanovskiy, PhD</p>
   </div>
 
-  <section v-for="b in BLOCKS" :key="b.code" class="uk-sec">
-    <h2 class="uk-sec__h">Блок {{ b.code }} · {{ b.name }}</h2>
-    <p class="uk-sec__lead">{{ b.lead }}</p>
+  <section v-for="b in BLOCKS" :key="b.code" class="uk-block">
+    <div class="uk-block__tag">Блок {{ b.code }}</div>
+    <h2>{{ b.name }}</h2>
+    <p class="uk-block__lead">{{ b.lead }}</p>
     <div class="uk-tiles">
       <a v-for="l in b.items" :key="l.id" class="uk-tile" :href="withBase(`/lectures/${l.id}`)">
         <span class="uk-tile__n" :class="`t-${l.id}`">Модуль {{ l.id }}</span>
@@ -126,7 +127,7 @@ const SOURCES = [
   </div>
 
   <section class="uk-sources">
-    <h2>Першоджерела</h2>
+    <h2>Джерела курсу</h2>
     <p class="uk-sources__lead">
       Основні твердження курсу спираються на ці роботи. Під кожним запозиченим
       рисунком у лекціях стоїть рядок «Джерело: …».
@@ -143,82 +144,17 @@ const SOURCES = [
 </template>
 
 <style scoped>
-.uk-hero__author {
-  margin-top: 1.4rem;
-  font-size: 15px;
-  color: var(--vp-c-text-2);
-}
-
-/* блоки курсу: заголовок, одне речення і плитки модулів */
-.uk-sec { margin-top: 56px; }
-.vp-doc .uk-sec__h {
-  margin: 0 0 6px; padding: 0; border: 0;
-  font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; color: var(--vp-c-text-1);
-}
-.uk-sec__lead { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: var(--vp-c-text-2); max-width: 760px; }
-.uk-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 16px; }
-.vp-doc a.uk-tile {
-  display: flex; flex-direction: column; gap: 8px; min-height: 124px; padding: 22px 22px 20px;
-  border-radius: 26px; background: var(--uk-card); box-shadow: var(--nd-shadow);
-  color: var(--vp-c-text-1); text-decoration: none;
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.vp-doc a.uk-tile:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0, 0, 0, .04), 0 18px 44px rgba(20, 20, 60, .13); }
-.uk-tile__n { font-size: 14.5px; font-weight: 660; color: var(--tct); }
-.uk-tile__t { font-size: 19px; line-height: 1.25; font-weight: 680; letter-spacing: -0.01em; text-wrap: balance; }
-
-.uk-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 16px;
-  margin: 56px 0 0;
-}
-.uk-fact { text-align: center; padding: 18px 12px; border-radius: 22px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
-.uk-fact b {
-  display: block;
-  font-size: 34px;
-  line-height: 1.1;
-  font-weight: 720;
-  letter-spacing: -0.02em;
-  color: var(--uk-accent);
-  font-variant-numeric: tabular-nums;
-}
-.uk-fact span { font-size: 14px; color: var(--vp-c-text-3); }
-
-.uk-thesis {
-  margin-top: 28px;
-  padding: 22px 26px;
-  border-radius: 24px;
-  background: var(--uk-accent-soft);
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--vp-c-text-1);
-}
+/* теза курсу і список першоджерел; решта вигляду головної — theme/common.css */
+.uk-thesis { margin-top: 14px; padding: 22px 26px; border-radius: 24px; background: var(--uk-accent-soft); font-size: 17px; line-height: 1.6; color: var(--vp-c-text-1); }
 .uk-thesis p { margin: 0; }
 .uk-thesis__links { margin-top: 12px !important; font-size: 15.5px; }
-
-.uk-sources { margin-top: 56px; }
-.vp-doc .uk-sources h2 {
-  font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--vp-c-text-1);
-  margin: 0; border: 0; padding: 0;
-}
-.uk-sources__lead { font-size: 16px; color: var(--vp-c-text-2); margin: 6px 0 18px; max-width: 760px; }
-.uk-sources ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-.uk-sources li {
-  margin: 0; padding: 18px 20px; border-radius: 22px; background: var(--uk-card); box-shadow: var(--nd-shadow);
-  font-size: 15px; line-height: 1.5;
-}
+.uk-thesis + .uk-sources { margin-top: 14px !important; }
+.uk-sources ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.uk-sources li { margin: 0; padding: 16px 18px; border-radius: 16px; background: var(--uk-fill); font-size: 15px; line-height: 1.5; }
 .uk-src__a { display: block; font-size: 13.5px; font-weight: 600; color: var(--uk-accent); margin-bottom: 2px; }
 .uk-sources li b { font-weight: 650; color: var(--vp-c-text-1); }
-.uk-src__v { color: var(--vp-c-text-3); font-size: 14px; }
+.uk-src__v { color: var(--vp-c-text-2); font-size: 14px; }
 .uk-src__v::before { content: ' · '; }
 .uk-src__d { display: block; margin-top: 6px; color: var(--vp-c-text-2); }
-
-@media (max-width: 640px) {
-  .uk-tiles { grid-template-columns: 1fr; gap: 12px; }
-  .vp-doc a.uk-tile { min-height: 0; gap: 4px; padding: 16px 18px; }
-  .uk-tile__t { font-size: 17.5px; }
-  .vp-doc .uk-sec__h, .vp-doc .uk-sources h2 { font-size: 24px; }
-  .uk-sources ul { grid-template-columns: 1fr; }
-}
+@media (max-width: 640px) { .uk-sources ul { grid-template-columns: 1fr; } }
 </style>

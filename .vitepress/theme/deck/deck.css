@@ -168,3 +168,6 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 }
 .dk .k-widget .dk-body .lab p.cl__legend { font-size: 12.8px; line-height: 1.4; }
 .dk .vp-doc .k-widget .lab table { border-radius: 0; box-shadow: none; padding: 0; background: none; }
+
+/* місце номера екрана (common.css) за полями цього макета */
+.dk { --dk-top: 28px; --dk-side: 56px; --dk-gap: 0px; }

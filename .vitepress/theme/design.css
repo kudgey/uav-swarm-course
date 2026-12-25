@@ -135,9 +135,6 @@
 
 /* шапка лекції: значок модуля над заголовком */
 /* кнопка «Презентація» — повноекранний показ лекції (/slides/NN) */
-.nd .uk-pres-btn { margin-bottom: 22px; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 20px; border-radius: 99px; white-space: nowrap; color: #fff; text-decoration: none; font: 600 15px var(--nd-font);
-  background: linear-gradient(120deg, color-mix(in srgb, var(--tc) 78%, #000), color-mix(in srgb, var(--tc2) 88%, #000)) color-mix(in srgb, var(--tc) 78%, #000); box-shadow: var(--nd-shadow); }
-.nd .uk-pres-btn:hover { filter: brightness(1.1); } .nd .uk-pres-btn:focus-visible { outline: 3px solid var(--uk-accent); outline-offset: 2px; }
 .nd .VPDoc { padding-top: 36px; }
 .nd .VPDoc.has-aside .content-container { max-width: 760px; }
 .nd .vp-doc { font-size: 17px; line-height: 1.62; letter-spacing: 0; }
@@ -221,11 +218,6 @@
 .nd .vp-doc .cf div[class*='language-'], .nd .vp-doc .ro div[class*='language-'] { box-shadow: none; border: 0; }
 
 /* кнопка режиму презентації */
-.nd .uk-pres-toggle { min-height: 40px; padding: 0 16px; border-radius: 99px; font: 600 14px var(--nd-font); color: var(--vp-c-text-1);
-  background: var(--nd-glass); border: 1px solid var(--nd-glass-line); box-shadow: var(--nd-glass-sh);
-  -webkit-backdrop-filter: saturate(1.8) blur(24px); backdrop-filter: saturate(1.8) blur(24px); }
-.nd .uk-pres-toggle:hover { color: var(--uk-accent); border-color: var(--nd-glass-line); }
-.nd .uk-pres-toggle kbd { background: var(--uk-fill); border-color: transparent; }
 
 /* низ сторінки */
 .nd .VPDocFooter .pager-link { border: 0; border-radius: 24px; padding: 18px 22px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
@@ -264,28 +256,13 @@
   .nd .lab { padding: 18px 14px; border-radius: 22px; }
   .nd .vp-doc .custom-block { padding: 14px 16px; }
   .nd .vp-doc mjx-container[jax='SVG'][display='true'] { padding: 14px 14px; }
-  .nd .uk-pres-toggle { display: none; }
 }
 
 /* режим презентації (клавіша P): ховаємо «скло» й шапку, як і раніше */
-html.uk-pres .nd .VPSidebar, html.uk-pres .nd .VPLocalNav { display: none !important; }
-html.uk-pres .nd .aura { height: 520px; }
 /* режим презентації: увесь текст більший, бо розміри вище задано в px і від кореня не залежать */
-@media (min-width: 721px) {
-  html.uk-pres .nd { --vp-custom-block-font-size: 20px; }
-  html.uk-pres .nd .vp-doc, html.uk-pres .nd .vp-doc blockquote { font-size: 21px; }
-  html.uk-pres .nd .vp-doc h1 + p { font-size: 25px; }
-  html.uk-pres .nd .vp-doc h2 { font-size: 37px; }
-  html.uk-pres .nd .vp-doc h3 { font-size: 27px; }
-  html.uk-pres .nd .vp-doc h1 { font-size: clamp(40px, 4.6vw, 62px); }
-  html.uk-pres .nd .vp-doc table, html.uk-pres .nd .vp-doc td { font-size: 18px; }
-  html.uk-pres .nd .vp-doc .ro__head { font-size: 17px; }
-  html.uk-pres .nd .vp-doc th { font-size: 17.5px; }
-  html.uk-pres .nd .uk-figure__caption { font-size: 17.5px; }
-}
 
 @media print {
-  .nd .aura, .nd .VPNav, .nd .VPLocalNav, .nd .VPSidebar, .nd .uk-pres-btn, .nd .uk-pres-toggle, .nd .VPDocFooter { display: none !important; }
+  .nd .aura, .nd .VPNav, .nd .VPLocalNav, .nd .VPSidebar, .nd .VPDocFooter { display: none !important; }
   .nd .VPContent.has-sidebar { padding: 0; }
   .nd .lab, .nd .uk-figure__frame, .nd .vp-doc table, .nd .cf, .nd .ro, .nd .vp-doc mjx-container[display='true'], .nd .vp-doc .custom-block, .nd .flow__node { box-shadow: none !important; }
 }

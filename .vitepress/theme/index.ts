@@ -11,6 +11,7 @@ import './style.css'
 import './look.css'
 import './design.css'
 import './glass.css'
+import './common.css'      // спільний вигляд чотирьох курсів, останнім
 
 import CourseHome from './components/CourseHome.vue'
 import Figure from './components/Figure.vue'
@@ -29,9 +30,9 @@ import RunOutput from './components/RunOutput.vue'
 import CodeFold from './components/CodeFold.vue'
 import PPOClipLab from './components/PPOClipLab.vue'
 import MarsSweepLab from './components/MarsSweepLab.vue'
-import PresToggle from './components/PresToggle.vue'
 import LectureLinks from './components/LectureLinks.vue'
 import PresButton from './components/PresButton.vue'
+import PanelToggle from './components/PanelToggle.vue'
 import Deck from './deck/Deck.vue'
 import Slide from './deck/Slide.vue'
 
@@ -46,8 +47,9 @@ export default {
       // Повноекранна презентація — окрема сторінка /slides/NN зі своїм макетом (layout: deck).
       return () => frontmatter.value.layout === 'deck' ? h(Deck) : h(DefaultTheme.Layout, null, {
         'layout-top': () => h('div', { class: 'aura', 'aria-hidden': 'true' }),
-        'doc-before': () => h(PresButton),
-        'layout-bottom': () => h(PresToggle)
+        'nav-bar-content-before': () => h(PanelToggle, { side: 'left' }),
+        'nav-bar-content-after': () => h(PanelToggle, { side: 'right' }),
+        'doc-before': () => h(PresButton)
       })
     }
   }),
@@ -80,7 +82,6 @@ export default {
     app.component('CorridorLab', defineAsyncComponent(() => import('./components/CorridorLab.vue')))
     app.component('CargoLab', defineAsyncComponent(() => import('./components/CargoLab.vue')))
     app.component('SwarmLab', defineAsyncComponent(() => import('./components/SwarmLab.vue')))
-    app.component('PresToggle', PresToggle)
     app.component('Slide', Slide)
   }
 } satisfies Theme

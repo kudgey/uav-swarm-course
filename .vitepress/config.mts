@@ -79,6 +79,8 @@ export default defineConfig({
     }
   },
   head: [
+    // Згорнуті бічні меню (PanelToggle.vue): клас ставимо до першого малювання сторінки.
+    ['script', {}, `try{for(const c of ['uk-noleft','uk-noright'])localStorage.getItem(c)&&document.documentElement.classList.add(c)}catch{}`],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#f5f5f7' }],
     ['meta', { property: 'og:title', content: 'Машинне навчання у ройових системах БПЛА' }]
@@ -87,7 +89,7 @@ export default defineConfig({
     slides,
     outline: { level: [2, 3], label: 'На цій сторінці' },
     nav: [
-      { text: 'Лекції', link: '/lectures/01' },
+      { text: 'Лекції', link: '/lectures/01', activeMatch: '^/lectures/' },
       { text: 'Лабораторні', link: '/labs' }
     ],
     sidebar: [
