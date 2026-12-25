@@ -123,7 +123,7 @@ class Deck:
                 out += ["</div>", ""]
                 continue
             if s.startswith("!bar "):
-                val = lambda x: float(x.split("|")[1].replace(",", ".").replace("+", ""))  # noqa: E731
+                val = lambda x: float("".join(x.split("|")[1].split()).replace(",", ".").replace("+", ""))  # noqa: E731
                 top = max(val(x) for x in lines if x.startswith("!bar "))
                 out += ["", '<div class="dk-bars">']
                 while i < len(lines) and lines[i].startswith("!bar "):
