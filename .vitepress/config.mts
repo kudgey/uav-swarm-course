@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { lookKey } from './look'
 import { labsMenu } from './labs'
+import { selfcheck } from './selfcheck'
 import { ogHead, ogText } from './og'
 
 // base потрібен і поза themeConfig — теги <head> не проходять через withBase.
@@ -63,6 +64,7 @@ export default defineConfig({
     image: { lazyLoading: true },
     // MathJax ставить кожну кириличну літеру окремо з кроком 600, і «верт» розповзається; зшиваємо слово в один напис.
     config(md) {
+      selfcheck(md)
       // рядок «Спочатку прочитайте / Продовження теми» — після заголовка лекції та її вступу
       md.core.ruler.push('lecture_links', state => {
         if (!/^lectures\/\d\d\.md$/.test(state.env?.relativePath ?? '')) return
